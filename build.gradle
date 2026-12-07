@@ -53,7 +53,7 @@ dependencies {
     // LanceDB and Apache Arrow
     implementation "org.lance:lance-core:14.0.3"
     implementation "org.apache.arrow:arrow-vector:20.0.0"
-    implementation "org.apache.arrow:arrow-c-data:19.0.0"
+    implementation "org.apache.arrow:arrow-c-data:20.0.0"
     implementation "org.apache.arrow:arrow-memory-unsafe:20.0.0"
 }
 
