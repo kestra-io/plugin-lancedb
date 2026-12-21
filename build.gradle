@@ -169,6 +169,14 @@ jar {
 shadowJar {
     archiveClassifier.set(null)
     mergeServiceFiles()
+
+    // Kestra runs on glibc Linux (x86-64 / aarch64): drop macOS and Windows natives.
+    exclude 'nativelib/darwin-*/**'
+    exclude '**/*.dylib'
+    exclude '**/*.dll'
+    // The plugin only uses Arrow C Data with the Lance JNI, never org.apache.arrow.dataset,
+    // so these natives are never loaded. The Java classes are kept.
+    exclude 'arrow_dataset_jni/**'
 }
 
 /**********************************************************************************************************************\
