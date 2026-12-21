@@ -174,8 +174,7 @@ shadowJar {
     exclude 'nativelib/darwin-*/**'
     exclude '**/*.dylib'
     exclude '**/*.dll'
-    // The plugin only uses Arrow C Data with the Lance JNI, never org.apache.arrow.dataset,
-    // so these natives are never loaded. The Java classes are kept.
+    // Plugin never uses org.apache.arrow.dataset, so its JNI natives are never loaded.
     exclude 'arrow_dataset_jni/**'
 }
 
